@@ -57,5 +57,18 @@ advertised.listeners=PLAINTEXT://101.89.163.1:9092
 2. kafka 从 zookeeper 拿到自己和其他兄弟节点注册在 zookeeper 的 advertised.listeners，作为 kafka 集群各个节点的的服务 ip 返回给客户端。
 3. 客户端拿这些返回的服务 ip 访问kafka集群，该请求从实际拥有该 ip 的机器被转发到被具体 kafka 节点所在的内网ip，访问到了 kafka 节点，
 
+#### 为什么客户端需要在第一次请求中获取 kafka 各个节点的服务 ip
+因为你可以在启动客户端时只配置一个 kafka 节点的地址而不是列出所有节点（这样是不推荐的），但是客户端必须具有访问集群中的每一个节点的能力（收消息、发消息都可能面向所有节点）。
+对于 需要外网访问 的情况，如果去掉
+```
+advertised.listeners=PLAINTEXT://101.89.163.1:9092
+```
+你会发现虽然你在启动 kafka 客户端时配置的访问地址是101.89.163.1:9092，但是 kafka 客户端启动时报错：
+```
+Connection to node -1[192.168.0.213:9092] could not be established. Broker may not be available.
+```
+为什么明明配置的是 101.89.163.1:9092 ，启动时连接的是 192.168.0.213？ 这就是因为不配置 advertised.listeners 则使用 listeners 代替并注册到 zookeeper 中，客户端拿到的 kafka 节点 ip 就是 listeners 配置的内网 ip 192.168.0.213。
+
+
 ## 转载资料
 [kafka的listeners和advertised.listeners，配置内外网分流](https://juejin.cn/post/6893410969611927566)
