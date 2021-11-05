@@ -39,6 +39,7 @@ export KAFKA_HEAP_OPTS="-Xmx256M -Xms256M"
 listeners=PLAINTEXT://192.168.157.128:9092
 advertised.listeners=PLAINTEXT://192.168.157.128:9092
 ```
+这两配置细节参考：[listeners 配置](https://github.com/shenjy24/jackal-kafka/wiki/listeners-%E9%85%8D%E7%BD%AE)
 
 #### 4.创建topic
 ```
