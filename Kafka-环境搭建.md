@@ -33,3 +33,7 @@ log.dirs=/home/jonas/resources/kafka_2.13-3.0.0/logs
 ```
 export KAFKA_HEAP_OPTS="-Xmx256M -Xms256M"
 ```
+#### 4.创建topic
+```
+$ bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic topicA
+```
