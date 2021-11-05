@@ -23,6 +23,7 @@ $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 $ nohup bin/kafka-server-start.sh config/server.properties &
 ```
 **注意事项**
+
 （1） `log.dirs`默认配置为`/tmp/kafka-logs`，为避免权限问题最好修改该配置：
 ```
 log.dirs=/home/jonas/resources/kafka_2.13-3.0.0/logs
