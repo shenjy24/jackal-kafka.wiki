@@ -18,3 +18,7 @@ $ cd /home/jonas/resources/kafka_2.13-3.0.0
 $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 ```
 
+#### 3.启动kafka
+```
+$ 
+```
