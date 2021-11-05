@@ -40,6 +40,7 @@ listeners=PLAINTEXT://192.168.157.128:9092
 advertised.listeners=PLAINTEXT://192.168.157.128:9092
 ```
 **listeners配置**
+
 kafka监听的网卡的ip，假设你机器上有两张网卡，内网`192.168.0.213`和外网`101.89.163.1`
 如下配置
 ```
