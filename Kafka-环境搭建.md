@@ -22,7 +22,13 @@ $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 ```
 $ nohup bin/kafka-server-start.sh config/server.properties &
 ```
-如果出现`cannot allocate memory`异常，则修改`kafka-server-start.sh`里面的配置：
+**注意事项**
+（1） `log.dirs`默认配置为`/tmp/kafka-logs`，为避免权限问题最好修改该配置：
+```
+log.dirs=/home/jonas/resources/kafka_2.13-3.0.0/logs
+```
+
+（2） 如果出现`cannot allocate memory`异常，则修改`kafka-server-start.sh`里面的配置：
 ```
 export KAFKA_HEAP_OPTS="-Xmx256M -Xms256M"
 ```
