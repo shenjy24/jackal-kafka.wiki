@@ -37,6 +37,7 @@ export KAFKA_HEAP_OPTS="-Xmx256M -Xms256M"
 （3）如果需要外部访问，`server.properties`需要修改配置，示例如下
 ```
 listeners=PLAINTEXT://192.168.157.128:9092
+//客户端通过 advertised.listeners 访问 Kafka
 advertised.listeners=PLAINTEXT://192.168.157.128:9092
 ```
 这两配置细节参考：[listeners 配置](https://github.com/shenjy24/jackal-kafka/wiki/listeners-%E9%85%8D%E7%BD%AE)
