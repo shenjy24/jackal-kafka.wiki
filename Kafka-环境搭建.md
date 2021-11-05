@@ -20,5 +20,9 @@ $ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 
 #### 3.启动kafka
 ```
-$ 
+$ nohup bin/kafka-server-start.sh config/server.properties &
+```
+如果出现`cannot allocate memory`异常，则修改`kafka-server-start.sh`里面的配置：
+```
+export KAFKA_HEAP_OPTS="-Xmx256M -Xms256M"
 ```
